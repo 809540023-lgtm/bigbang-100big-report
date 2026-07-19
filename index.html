@@ -1,0 +1,729 @@
+<title>BigBang（100big.net）營運與市場分析研究報告</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root{
+    --paper:#F2F0EA; --panel:#FBFAF6; --panel-2:#EAE7DE;
+    --ink:#1B2029; --ink-soft:#4A505C; --muted:#7A7F89;
+    --line:#D8D4C8; --line-soft:#E6E3D9;
+    --seal:#C0342B;       /* 朱印 vermilion */
+    --seal-deep:#98271F;
+    --teal:#2E6D67;       /* data secondary */
+    --gold:#9A7B33;
+    --good:#2E7D50; --warn:#B5771B; --bad:#B23B32;
+    --shadow:0 1px 2px rgba(27,32,41,.06),0 8px 28px rgba(27,32,41,.06);
+    --fs-cjk:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans TC","PingFang TC","PingFang SC","Yu Gothic","Microsoft JhengHei",sans-serif;
+    --fs-num:"SF Mono",ui-monospace,"DejaVu Sans Mono",Menlo,Consolas,monospace;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --paper:#14161B; --panel:#1B1E25; --panel-2:#22262F;
+      --ink:#E9E7E0; --ink-soft:#B4B8C0; --muted:#868B95;
+      --line:#2C313B; --line-soft:#242932;
+      --seal:#E5645A; --seal-deep:#C0342B; --teal:#5CA9A1; --gold:#C9A85C;
+      --good:#5FB985; --warn:#D9A64A; --bad:#E0736A;
+      --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 34px rgba(0,0,0,.35);
+    }
+  }
+  :root[data-theme="light"]{
+    --paper:#F2F0EA; --panel:#FBFAF6; --panel-2:#EAE7DE; --ink:#1B2029; --ink-soft:#4A505C;
+    --muted:#7A7F89; --line:#D8D4C8; --line-soft:#E6E3D9; --seal:#C0342B; --seal-deep:#98271F;
+    --teal:#2E6D67; --gold:#9A7B33; --good:#2E7D50; --warn:#B5771B; --bad:#B23B32;
+    --shadow:0 1px 2px rgba(27,32,41,.06),0 8px 28px rgba(27,32,41,.06);
+  }
+  :root[data-theme="dark"]{
+    --paper:#14161B; --panel:#1B1E25; --panel-2:#22262F; --ink:#E9E7E0; --ink-soft:#B4B8C0;
+    --muted:#868B95; --line:#2C313B; --line-soft:#242932; --seal:#E5645A; --seal-deep:#C0342B;
+    --teal:#5CA9A1; --gold:#C9A85C; --good:#5FB985; --warn:#D9A64A; --bad:#E0736A;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 34px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto} *{animation:none!important;transition:none!important}}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:var(--fs-cjk);line-height:1.75;font-size:16.5px;
+    -webkit-font-smoothing:antialiased;letter-spacing:.01em;
+  }
+  .num{font-family:var(--fs-num);font-variant-numeric:tabular-nums;letter-spacing:0}
+
+  /* ---- top bar ---- */
+  header.bar{
+    position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--paper) 88%,transparent);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+  }
+  .bar-in{max-width:1080px;margin:0 auto;padding:10px 22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .seal{
+    width:30px;height:30px;border-radius:6px;flex:none;display:grid;place-items:center;
+    background:var(--seal);color:#fff;font-weight:800;font-size:15px;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.25)
+  }
+  .bar-title{font-weight:700;font-size:14.5px;letter-spacing:.02em}
+  .bar-title small{display:block;color:var(--muted);font-weight:500;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase}
+  .langs{margin-left:auto;display:flex;gap:2px;background:var(--panel-2);padding:3px;border-radius:9px;border:1px solid var(--line)}
+  .langs button{
+    font-family:inherit;font-size:12.5px;font-weight:600;color:var(--ink-soft);
+    background:none;border:none;padding:5px 11px;border-radius:6px;cursor:pointer;transition:.15s
+  }
+  .langs button[aria-pressed="true"]{background:var(--seal);color:#fff}
+  .langs button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+
+  /* ---- hero ---- */
+  .hero{max-width:1080px;margin:0 auto;padding:52px 22px 26px}
+  .eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--seal);font-weight:700}
+  .hero h1{font-size:clamp(28px,5vw,46px);line-height:1.16;margin:.35em 0 .3em;font-weight:800;text-wrap:balance;letter-spacing:-.01em}
+  .hero .lede{font-size:clamp(16px,2.1vw,19px);color:var(--ink-soft);max-width:62ch;text-wrap:pretty}
+  .meta-row{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-size:12.5px;color:var(--muted)}
+  .meta-row b{color:var(--ink-soft);font-weight:600}
+  .disclaimer{margin-top:18px;font-size:12.5px;color:var(--muted);border-left:3px solid var(--line);padding:6px 0 6px 14px;max-width:70ch}
+
+  /* ---- layout ---- */
+  main{max-width:1080px;margin:0 auto;padding:0 22px 90px}
+  section{padding-top:46px;scroll-margin-top:70px}
+  .sec-head{display:flex;align-items:baseline;gap:14px;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:24px}
+  .sec-no{font-family:var(--fs-num);font-size:13px;color:var(--seal);font-weight:700;flex:none}
+  .sec-head h2{font-size:clamp(21px,3.2vw,27px);margin:0;font-weight:800;letter-spacing:-.01em;text-wrap:balance}
+  p{max-width:70ch}
+  section > p, section > .prose p{color:var(--ink-soft)}
+  strong{color:var(--ink);font-weight:700}
+  h3{font-size:16.5px;margin:26px 0 8px;font-weight:700;color:var(--ink)}
+  a{color:var(--teal);text-underline-offset:3px}
+
+  /* ---- KPI grid ---- */
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:6px 0 8px}
+  .kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px 16px;box-shadow:var(--shadow)}
+  .kpi .k{font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .kpi .v{font-size:22px;font-weight:800;margin-top:5px;letter-spacing:-.01em}
+  .kpi .v small{font-size:13px;font-weight:600;color:var(--ink-soft)}
+
+  /* ---- data cards ---- */
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:8px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 19px;box-shadow:var(--shadow)}
+  .card h4{margin:0 0 6px;font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px}
+  .card p{font-size:14px;margin:0;color:var(--ink-soft)}
+  .tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 9px;border-radius:99px;letter-spacing:.03em}
+  .t-base{background:color-mix(in srgb,var(--teal) 16%,transparent);color:var(--teal)}
+  .t-bull{background:color-mix(in srgb,var(--good) 18%,transparent);color:var(--good)}
+  .t-bear{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}
+
+  /* ---- tables ---- */
+  .twrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);margin:8px 0}
+  table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:460px;background:var(--panel)}
+  th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+  thead th{background:var(--panel-2);font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-soft);font-weight:700;position:sticky;top:0}
+  tbody tr:last-child td{border-bottom:none}
+  td.n{font-family:var(--fs-num);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .barcell{position:relative}
+  .bar-mini{height:7px;border-radius:99px;background:var(--seal);opacity:.85}
+
+  /* ---- SWOT ---- */
+  .swot{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .swot .q{border-radius:13px;padding:16px 17px;border:1px solid var(--line)}
+  .swot .q h4{margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+  .swot ul{margin:0;padding-left:18px;font-size:13.5px;color:var(--ink-soft)}
+  .swot li{margin:4px 0}
+  .q-s{background:color-mix(in srgb,var(--good) 9%,var(--panel))}   .q-s h4{color:var(--good)}
+  .q-w{background:color-mix(in srgb,var(--bad) 9%,var(--panel))}    .q-w h4{color:var(--bad)}
+  .q-o{background:color-mix(in srgb,var(--teal) 9%,var(--panel))}   .q-o h4{color:var(--teal)}
+  .q-t{background:color-mix(in srgb,var(--gold) 12%,var(--panel))}  .q-t h4{color:var(--gold)}
+
+  ul.lst{padding-left:20px;color:var(--ink-soft)} ul.lst li{margin:6px 0}
+  .callout{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--seal);border-radius:0 12px 12px 0;padding:15px 18px;margin:14px 0;font-size:14.5px;color:var(--ink-soft)}
+  .footnote{font-size:12.5px;color:var(--muted)}
+  ol.src{font-size:13px;color:var(--ink-soft);padding-left:22px} ol.src li{margin:6px 0;word-break:break-word}
+  footer{max-width:1080px;margin:0 auto;padding:26px 22px 60px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+
+  .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:10px 0}
+  .flow .step{flex:1 1 150px;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:12px 13px;position:relative}
+  .flow .step .sn{font-family:var(--fs-num);font-size:11px;color:var(--seal);font-weight:700}
+  .flow .step p{font-size:13px;margin:3px 0 0;color:var(--ink-soft)}
+
+  [lang-block]{display:none}
+  [lang-block].on{display:block}
+  @media (max-width:620px){.swot{grid-template-columns:1fr}}
+</style>
+
+<header class="bar">
+  <div class="bar-in">
+    <div class="seal">¥</div>
+    <div class="bar-title" data-t="brand">BigBang · 100big.net<small>營運與市場分析研究報告</small></div>
+    <div class="langs" role="group" aria-label="Language">
+      <button data-lang="hant" aria-pressed="true">繁體</button>
+      <button data-lang="hans" aria-pressed="false">简体</button>
+      <button data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<!-- ============================ 繁體中文 ============================ -->
+<div lang-block="hant" class="on">
+<div class="hero">
+  <div class="eyebrow">產業研究 · 中間卸問屋</div>
+  <h1>有限会社ビッグバン（BigBang）<br>營運方式、現況與市場分析</h1>
+  <p class="lede">一家 1985 年成立、位於日本愛知縣一宮市的「100 円均一雜貨」批發卸問屋，如何在大創與 Seria 雙寡佔、線上批發平台崛起的市場結構中生存——本報告完整拆解其營運模式、單位經濟、市場定位與三種未來劇本。</p>
+  <div class="meta-row">
+    <span><b>研究標的</b> 100big.net（別名 11tonya.com）</span>
+    <span><b>資料截止</b> 2026-07</span>
+    <span><b>報告語言</b> 繁中／簡中／English</span>
+    <span><b>類型</b> 公開資訊分析</span>
+  </div>
+  <p class="disclaimer">聲明：本報告依 100big.net 官方網站與公開第三方資料整理分析。財務區間、單位經濟與「預想劇本」為根據公開資訊推導的分析性推估，非公司官方揭露，僅供研究參考，不構成投資建議。</p>
+</div>
+
+<main>
+  <section id="s1-hant">
+    <div class="sec-head"><span class="sec-no">01</span><h2>執行摘要</h2></div>
+    <p>BigBang 是一家高度專業化、規模精簡的 <strong>B2B 中間卸問屋（批發商）</strong>：向上游約 13 家日用雜貨製造商採購 100 円均一商品，向下游的零售店、超市、社福機構、學校與企業以「入數單位（整箱／整袋）」批發。它不是面向消費者的百圓店，而是百圓零售生態的<strong>供給側中游環節</strong>。</p>
+    <p>核心特徵是「<strong>低毛利、走量、低成本營運</strong>」：11 名員工、單一倉庫據點、以 FAX／電話／Email 接單、銀行預付匯款、法人才配送、個人須到倉自取。這套模式行之有效地服務在地中小型買家，但在 <strong>NETSEA、SUPER DELIVERY 等線上批發平台</strong>與<strong>大型百圓連鎖自建供應鏈（OEM 自有品牌）</strong>的雙重擠壓下，成長空間受限。</p>
+    <div class="callout">一句話定位：<strong>BigBang 是「地場型、關係導向、低數位化」的傳統中間卸</strong>——它的護城河是在地信任與整箱批發的便利性，它的最大風險是通路數位化與上游直供繞過中間商。</div>
+  </section>
+
+  <section id="s2-hant">
+    <div class="sec-head"><span class="sec-no">02</span><h2>公司概況</h2></div>
+    <div class="kpis">
+      <div class="kpi"><div class="k">成立</div><div class="v"><span class="num">1985</span> <small>年</small></div></div>
+      <div class="kpi"><div class="k">資本額</div><div class="v"><span class="num">500</span> <small>萬日圓</small></div></div>
+      <div class="kpi"><div class="k">員工</div><div class="v"><span class="num">11</span> <small>人</small></div></div>
+      <div class="kpi"><div class="k">主力價格帶</div><div class="v"><span class="num">¥100</span> <small>均一</small></div></div>
+      <div class="kpi"><div class="k">供應商</div><div class="v"><span class="num">13+</span> <small>家製造商</small></div></div>
+      <div class="kpi"><div class="k">商品類別</div><div class="v"><span class="num">12</span> <small>大類</small></div></div>
+    </div>
+    <div class="twrap">
+      <table>
+        <tbody>
+          <tr><th>公司名稱</th><td>有限会社ビッグバン（Big Bang Co., Ltd.）</td></tr>
+          <tr><th>網站</th><td>100big.net（別名網域 11tonya.com，取「11 問屋」之意）</td></tr>
+          <tr><th>地址</th><td>〒491-0079 愛知縣一宮市九品町 3-1</td></tr>
+          <tr><th>電話 / 傳真</th><td class="n">0586-72-1600 / FAX 0586-72-2368</td></tr>
+          <tr><th>Email</th><td>info@11tonya.com</td></tr>
+          <tr><th>營業時間</th><td>10:00–17:00；週六、週日、國定假日休</td></tr>
+          <tr><th>代表人</th><td>長瀬ひとみ（Hitomi Nagase）</td></tr>
+          <tr><th>往來銀行</th><td>一宮信用金庫</td></tr>
+          <tr><th>主要客戶</th><td>アオキスーパー、ヤマビコ、マツオカ、CGC 東海 等</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="footnote">一宮市位於名古屋都會圈西側、傳統纖維與物流集散地，靠近東海道／名神交通軸線，具備區域配送地利。</p>
+  </section>
+
+  <section id="s3-hant">
+    <div class="sec-head"><span class="sec-no">03</span><h2>營運方式</h2></div>
+    <h3>接單到出貨流程</h3>
+    <div class="flow">
+      <div class="step"><div class="sn">STEP 1</div><p>以 FAX／電話／Email 提交商品名與數量下單</p></div>
+      <div class="step"><div class="sn">STEP 2</div><p>BigBang 回覆<strong>見積（估價）</strong>確認</p></div>
+      <div class="step"><div class="sn">STEP 3</div><p>客戶確認後開立<strong>請求書（發票）</strong></p></div>
+      <div class="step"><div class="sn">STEP 4</div><p>銀行匯款<strong>預付</strong>（手續費客戶負擔）</p></div>
+      <div class="step"><div class="sn">STEP 5</div><p>入金確認後<strong>一週內出貨</strong></p></div>
+    </div>
+    <h3>關鍵交易規則</h3>
+    <ul class="lst">
+      <li><strong>最低訂購量：</strong>以商品的「入數單位」為準（整箱／整袋），非單件零售。</li>
+      <li><strong>付款：</strong>僅限銀行匯款、<strong>先付款後出貨</strong>；匯款手續費由客戶負擔。</li>
+      <li><strong>配送 vs. 自取：</strong>宅配<strong>僅限法人（企業／店家）</strong>；個人消費者不配送，須到一宮倉庫<strong>現金自取</strong>。</li>
+      <li><strong>交期：</strong>入金確認後一週內出貨（不含例假日）；特殊訂製品另行確認交期。</li>
+      <li><strong>條款：</strong>顏色、規格、價格可能不預告變更；破損／瑕疵須於到貨後一週內申報。</li>
+    </ul>
+    <div class="callout">營運哲學：<strong>把成本壓到極致</strong>。無業務團隊拜訪、無線上金流、無庫存風險（預付＋整箱出貨），用最精簡的人力與流程守住薄毛利。代價是<strong>對客戶的數位體驗與觸及範圍幾乎沒有投資</strong>。</div>
+  </section>
+
+  <section id="s4-hant">
+    <div class="sec-head"><span class="sec-no">04</span><h2>商品與供應鏈</h2></div>
+    <p>商品橫跨居家生活全場景，共 <strong>12 大類</strong>：廚房餐具、收納塑膠、容器戶外、文具手藝玩具、衛浴洗衣清潔、行動 3C 配件、健康美容、工具 DIY 園藝、季節商品、居家寵物、<strong>高額商品</strong>（非 100 円的高單價品）、其他。主力仍是 100 円均一，但已延伸至高單價品線。</p>
+    <h3>上游供應商（部分）</h3>
+    <div class="twrap"><table>
+      <thead><tr><th>製造商</th><th>典型品項</th></tr></thead>
+      <tbody>
+        <tr><td>レック（Lec）</td><td>清潔／衛浴日用品</td></tr>
+        <tr><td>猪股化学（イノマタ化学）</td><td>塑膠收納、廚房用品</td></tr>
+        <tr><td>山田化学（Yamada Chemical）</td><td>塑膠雜貨</td></tr>
+        <tr><td>エコー金属（Echo Metal）</td><td>金屬廚房用品</td></tr>
+        <tr><td>真田精工 / 不動化学</td><td>塑膠／精密雜貨</td></tr>
+        <tr><td>大久保工業 / マルワ / ナカヤ化学産業</td><td>塑膠成型日用品</td></tr>
+        <tr><td>ポケット / マルキ / レモン / 林（イマニティ）</td><td>雜貨、家飾、手藝</td></tr>
+      </tbody>
+    </table></div>
+    <h3>下游客戶結構</h3>
+    <p>客戶包含<strong>區域超市（アオキスーパー）</strong>、<strong>CGC 東海（日本最大的中小超市自願連鎖採購組織之一）</strong>、以及零售店、社福照護機構、學校、社區團體與企業。CGC 通路的存在，意味著 BigBang 不只是零散批發，也能觸及有組織的連鎖採購需求。</p>
+  </section>
+
+  <section id="s5-hant">
+    <div class="sec-head"><span class="sec-no">05</span><h2>商業模式與單位經濟</h2></div>
+    <p>BigBang 位於價值鏈的<strong>「製造商 → 中間卸 → 零售」</strong>中游。它的獲利來自<strong>掛け率（批發成數）</strong>的價差：以整箱大量向製造商採購壓低下代（進價），再以略高的下代批發給小型零售商，賺取中間的批發利潤。</p>
+    <div class="cards">
+      <div class="card"><h4>低毛利 × 高周轉</h4><p>單件利潤極薄，靠「量」與「箱單位」出貨累積毛利；日本百圓零售端平均毛利率約 <strong>31.9%</strong>，中間卸的成數更薄。</p></div>
+      <div class="card"><h4>Margin Mix（毛利混合）</h4><p>低原價品與高原價品搭配銷售，用整體組合拉高平均毛利——這是百圓生態的核心定價邏輯。</p></div>
+      <div class="card"><h4>零庫存風險</h4><p>預付＋整箱出貨＋法人配送，現金流為正、呆料風險低，是小資本能長期存活的關鍵。</p></div>
+    </div>
+    <div class="callout">中間卸的存在價值：對<strong>買不到最低量、無力直接對接工廠</strong>的中小零售店，BigBang 提供「<strong>集貨＋拆量＋在地供應</strong>」的橋樑。這也正是它被<strong>線上批發平台</strong>與<strong>大型連鎖自建供應鏈</strong>侵蝕的環節。</div>
+  </section>
+
+  <section id="s6-hant">
+    <div class="sec-head"><span class="sec-no">06</span><h2>市場狀況</h2></div>
+    <h3>日本百圓店市場（下游終端）</h3>
+    <div class="kpis">
+      <div class="kpi"><div class="k">2025 年度市場規模</div><div class="v"><span class="num">¥1.11</span> <small>兆日圓</small></div></div>
+      <div class="kpi"><div class="k">破兆年數</div><div class="v"><span class="num">3</span> <small>年連續</small></div></div>
+      <div class="kpi"><div class="k">大創市佔</div><div class="v"><span class="num">≈60</span> <small>%</small></div></div>
+      <div class="kpi"><div class="k">平均毛利率</div><div class="v"><span class="num">31.9</span> <small>%</small></div></div>
+    </div>
+    <p>日本百圓店市場 2025 年度約 <strong>1.11 兆日圓</strong>，連續三年破兆。競爭格局為<strong>雙寡佔</strong>：大創產業（Daiso）約佔六成，Seria 第二（約大創的三分之一強），其後為 Can★Do、Watts。市場正加速「<strong>脫 100 円</strong>」——300 円、Standard Products、3COINS 等高單價業態興起，靠品質與設計拓寬客層。</p>
+    <h3>B2B 批發賽道（BigBang 的真正戰場）</h3>
+    <div class="twrap"><table>
+      <thead><tr><th>對手</th><th>型態</th><th>相對 BigBang 的威脅</th></tr></thead>
+      <tbody>
+        <tr><td>NETSEA（ネッシー）</td><td>線上 B2B 批發市集，約 5,000 家出店、1 件起訂、可後付</td><td>低門檻、全國觸及、比價透明</td></tr>
+        <tr><td>SUPER DELIVERY</td><td>事業者專用批發站，逾 200 萬品項、月費 ¥2,200</td><td>選品廣、線上下單、事業者信任機制</td></tr>
+        <tr><td>大型百圓連鎖（Daiso 等）</td><td>約 80% 自有品牌、OEM 委製</td><td>上游直採、繞過中間卸</td></tr>
+      </tbody>
+    </table></div>
+    <p>結論：終端市場仍在成長，但<strong>成長紅利被大型連鎖與線上平台吸走</strong>。BigBang 面對的是「通路數位化 + 供應鏈去中間化」的結構性壓力，而非需求萎縮。</p>
+  </section>
+
+  <section id="s7-hant">
+    <div class="sec-head"><span class="sec-no">07</span><h2>SWOT 分析</h2></div>
+    <div class="swot">
+      <div class="q q-s"><h4>優勢 Strengths</h4><ul>
+        <li>40 年在地信譽、與製造商及超市的長期關係</li>
+        <li>極低營運成本、正現金流、零庫存風險</li>
+        <li>整箱拆量＋在地配送的中小買家便利性</li>
+        <li>已切入 CGC 等有組織連鎖採購</li>
+      </ul></div>
+      <div class="q q-w"><h4>劣勢 Weaknesses</h4><ul>
+        <li>幾乎零數位化：FAX 下單、無線上金流、無電商</li>
+        <li>規模小（11 人）、成長／行銷能量有限</li>
+        <li>個人客不配送，觸及面窄</li>
+        <li>對少數供應商與在地客戶依賴度高</li>
+      </ul></div>
+      <div class="q q-o"><h4>機會 Opportunities</h4><ul>
+        <li>上架 NETSEA／SUPER DELIVERY，全國化通路</li>
+        <li>自建線上目錄與訂單／金流</li>
+        <li>導入「脫 100 円」高單價品拉高客單</li>
+        <li>越境電商／入境需求、多語目錄</li>
+      </ul></div>
+      <div class="q q-t"><h4>威脅 Threats</h4><ul>
+        <li>線上批發平台的價格透明化與比價</li>
+        <li>大型連鎖 OEM 直採、去中間化</li>
+        <li>日圓貶值推升進口雜貨成本</li>
+        <li>經營者世代交替與後繼者問題</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section id="s8-hant">
+    <div class="sec-head"><span class="sec-no">08</span><h2>預想劇本（未來 3–5 年）</h2></div>
+    <p class="footnote">以下為根據公開資訊推導的情境推估，非公司揭露，機率為分析判斷。</p>
+    <div class="cards">
+      <div class="card"><h4><span class="tag t-base">基準</span> 穩定守成</h4><p><strong>機率最高。</strong>維持在地中小零售與機構的穩定需求，倉庫自取＋整箱批發的利基仍在，但被線上卸緩慢侵蝕，營收<strong>持平至微降</strong>。低成本結構讓它能長期存活但難成長。</p></div>
+      <div class="card"><h4><span class="tag t-bull">樂觀</span> 數位轉型放量</h4><p>若上架 B2B 批發平台、建置線上目錄與金流、導入高單價品並試水越境／入境需求，可突破在地天花板，客群全國化，<strong>營收與客單同步成長</strong>。關鍵在數位化決心與人力補強。</p></div>
+      <div class="card"><h4><span class="tag t-bear">保守</span> 去中間化萎縮</h4><p>若大型連鎖持續 OEM 直採、線上平台以價格戰壓縮批發成數、日圓續貶推升進價，加上後繼者問題，恐面臨<strong>營收下滑與事業收斂／轉讓</strong>。</p></div>
+    </div>
+  </section>
+
+  <section id="s9-hant">
+    <div class="sec-head"><span class="sec-no">09</span><h2>策略建議</h2></div>
+    <ul class="lst">
+      <li><strong>通路數位化：</strong>自建線上訂購表單＋電子目錄＋線上金流，降低 FAX／匯款摩擦；同步上架 NETSEA／SUPER DELIVERY 取得全國曝光。</li>
+      <li><strong>商品資料庫化：</strong>建立可搜尋、含入數與圖片的商品 DB，是所有數位通路與越境的基礎。</li>
+      <li><strong>價值上移：</strong>擴大「脫 100 円」高單價品線，提高客單與毛利，跟上市場趨勢。</li>
+      <li><strong>越境／入境：</strong>多語目錄與越境批發，接觸海外採購與訪日商家。</li>
+      <li><strong>承繼與 DX：</strong>及早規劃事業承繼與數位化人才，化解世代交替風險。</li>
+    </ul>
+  </section>
+
+  <section id="s10-hant">
+    <div class="sec-head"><span class="sec-no">10</span><h2>資料來源</h2></div>
+    <ol class="src">
+      <li>BigBang 官方網站 100big.net（首頁、商品案內 /productinfo/、店舖案內 /shopinfo/、注文方法 /order/）</li>
+      <li>Baseconnect：有限会社ビッグバン 企業概要</li>
+      <li>NAVITIME／マピオン／エキテン：有限会社ビッグバン 據點資訊</li>
+      <li>帝国データバンク（TDB）「100 円ショップ」業界調査（2025 年度見通し）</li>
+      <li>ITmedia／ダイヤモンド・チェーンストア：100 円ショップ市場規模與市佔</li>
+      <li>NETSEA（netsea.jp）、SUPER DELIVERY（superdelivery.com）平台公開資訊</li>
+      <li>フランチャイズのお役立ち情報／テンミニッツ：百圓店毛利與掛け率、Margin Mix 說明</li>
+    </ol>
+  </section>
+</main>
+</div>
+
+<!-- ============================ 简体中文 ============================ -->
+<div lang-block="hans">
+<div class="hero">
+  <div class="eyebrow">产业研究 · 中间批发商</div>
+  <h1>有限会社ビッグバン（BigBang）<br>运营方式、现况与市场分析</h1>
+  <p class="lede">一家 1985 年成立、位于日本爱知县一宫市的「100 日元均一杂货」批发商，如何在大创与 Seria 双寡占、线上批发平台崛起的市场结构中生存——本报告完整拆解其运营模式、单位经济、市场定位与三种未来剧本。</p>
+  <div class="meta-row">
+    <span><b>研究标的</b> 100big.net（别名 11tonya.com）</span>
+    <span><b>数据截止</b> 2026-07</span>
+    <span><b>报告语言</b> 繁中／简中／English</span>
+    <span><b>类型</b> 公开信息分析</span>
+  </div>
+  <p class="disclaimer">声明：本报告依据 100big.net 官方网站与公开第三方资料整理分析。财务区间、单位经济与「预想剧本」为根据公开信息推导的分析性推估，非公司官方披露，仅供研究参考，不构成投资建议。</p>
+</div>
+<main>
+  <section>
+    <div class="sec-head"><span class="sec-no">01</span><h2>执行摘要</h2></div>
+    <p>BigBang 是一家高度专业化、规模精简的 <strong>B2B 中间批发商</strong>：向上游约 13 家日用杂货制造商采购 100 日元均一商品，向下游的零售店、超市、社福机构、学校与企业以「入数单位（整箱／整袋）」批发。它不是面向消费者的百元店，而是百元零售生态的<strong>供给侧中游环节</strong>。</p>
+    <p>核心特征是「<strong>低毛利、走量、低成本运营</strong>」：11 名员工、单一仓库据点、以 传真／电话／Email 接单、银行预付汇款、法人才配送、个人须到仓自取。这套模式有效服务本地中小型买家，但在 <strong>NETSEA、SUPER DELIVERY 等线上批发平台</strong>与<strong>大型百元连锁自建供应链（OEM 自有品牌）</strong>的双重挤压下，成长空间受限。</p>
+    <div class="callout">一句话定位：<strong>BigBang 是「本地型、关系导向、低数字化」的传统中间批发商</strong>——它的护城河是本地信任与整箱批发的便利性，最大风险是渠道数字化与上游直供绕过中间商。</div>
+  </section>
+  <section>
+    <div class="sec-head"><span class="sec-no">02</span><h2>公司概况</h2></div>
+    <div class="kpis">
+      <div class="kpi"><div class="k">成立</div><div class="v"><span class="num">1985</span> <small>年</small></div></div>
+      <div class="kpi"><div class="k">注册资本</div><div class="v"><span class="num">500</span> <small>万日元</small></div></div>
+      <div class="kpi"><div class="k">员工</div><div class="v"><span class="num">11</span> <small>人</small></div></div>
+      <div class="kpi"><div class="k">主力价格带</div><div class="v"><span class="num">¥100</span> <small>均一</small></div></div>
+      <div class="kpi"><div class="k">供应商</div><div class="v"><span class="num">13+</span> <small>家制造商</small></div></div>
+      <div class="kpi"><div class="k">商品类别</div><div class="v"><span class="num">12</span> <small>大类</small></div></div>
+    </div>
+    <div class="twrap"><table><tbody>
+      <tr><th>公司名称</th><td>有限会社ビッグバン（Big Bang Co., Ltd.）</td></tr>
+      <tr><th>网站</th><td>100big.net（别名域名 11tonya.com，取「11 批发」之意）</td></tr>
+      <tr><th>地址</th><td>〒491-0079 爱知县一宫市九品町 3-1</td></tr>
+      <tr><th>电话 / 传真</th><td class="n">0586-72-1600 / FAX 0586-72-2368</td></tr>
+      <tr><th>Email</th><td>info@11tonya.com</td></tr>
+      <tr><th>营业时间</th><td>10:00–17:00；周六、周日、法定假日休息</td></tr>
+      <tr><th>法人代表</th><td>长濑仁美（Hitomi Nagase）</td></tr>
+      <tr><th>往来银行</th><td>一宫信用金库</td></tr>
+      <tr><th>主要客户</th><td>Aoki Super、Yamabiko、Matsuoka、CGC 东海 等</td></tr>
+    </tbody></table></div>
+    <p class="footnote">一宫市位于名古屋都会圈西侧、传统纺织与物流集散地，靠近东海道／名神交通轴线，具备区域配送地利。</p>
+  </section>
+  <section>
+    <div class="sec-head"><span class="sec-no">03</span><h2>运营方式</h2></div>
+    <h3>接单到发货流程</h3>
+    <div class="flow">
+      <div class="step"><div class="sn">STEP 1</div><p>以 传真／电话／Email 提交商品名与数量下单</p></div>
+      <div class="step"><div class="sn">STEP 2</div><p>BigBang 回复<strong>报价</strong>确认</p></div>
+      <div class="step"><div class="sn">STEP 3</div><p>客户确认后开立<strong>发票</strong></p></div>
+      <div class="step"><div class="sn">STEP 4</div><p>银行汇款<strong>预付</strong>（手续费客户承担）</p></div>
+      <div class="step"><div class="sn">STEP 5</div><p>确认到款后<strong>一周内发货</strong></p></div>
+    </div>
+    <h3>关键交易规则</h3>
+    <ul class="lst">
+      <li><strong>最低订购量：</strong>以商品「入数单位」为准（整箱／整袋），非单件零售。</li>
+      <li><strong>付款：</strong>仅限银行汇款、<strong>先付款后发货</strong>；汇款手续费由客户承担。</li>
+      <li><strong>配送 vs. 自取：</strong>宅配<strong>仅限法人（企业／店家）</strong>；个人消费者不配送，须到一宫仓库<strong>现金自取</strong>。</li>
+      <li><strong>交期：</strong>确认到款后一周内发货（不含节假日）；特殊定制品另行确认交期。</li>
+      <li><strong>条款：</strong>颜色、规格、价格可能不预告变更；破损／瑕疵须于到货后一周内申报。</li>
+    </ul>
+    <div class="callout">运营哲学：<strong>把成本压到极致</strong>。无业务团队拜访、无线上支付、无库存风险（预付＋整箱发货），用最精简的人力与流程守住薄毛利。代价是<strong>对客户的数字体验与触及范围几乎没有投资</strong>。</div>
+  </section>
+  <section>
+    <div class="sec-head"><span class="sec-no">04</span><h2>商品与供应链</h2></div>
+    <p>商品横跨居家生活全场景，共 <strong>12 大类</strong>：厨房餐具、收纳塑料、容器户外、文具手工玩具、卫浴洗衣清洁、移动 3C 配件、健康美容、工具 DIY 园艺、季节商品、居家宠物、<strong>高额商品</strong>（非 100 日元的高单价品）、其他。主力仍是 100 日元均一，但已延伸至高单价品线。</p>
+    <h3>上游供应商（部分）</h3>
+    <div class="twrap"><table>
+      <thead><tr><th>制造商</th><th>典型品项</th></tr></thead>
+      <tbody>
+        <tr><td>Lec（レック）</td><td>清洁／卫浴日用品</td></tr>
+        <tr><td>猪股化学（イノマタ化学）</td><td>塑料收纳、厨房用品</td></tr>
+        <tr><td>山田化学</td><td>塑料杂货</td></tr>
+        <tr><td>Echo 金属（エコー金属）</td><td>金属厨房用品</td></tr>
+        <tr><td>真田精工 / 不动化学</td><td>塑料／精密杂货</td></tr>
+        <tr><td>大久保工业 / Maruwa / Nakaya 化学产业</td><td>塑料成型日用品</td></tr>
+        <tr><td>Pocket / Maruki / Lemon / 林（Imanity）</td><td>杂货、家饰、手工</td></tr>
+      </tbody>
+    </table></div>
+    <h3>下游客户结构</h3>
+    <p>客户包含<strong>区域超市（Aoki Super）</strong>、<strong>CGC 东海（日本最大的中小超市自愿连锁采购组织之一）</strong>、以及零售店、社福照护机构、学校、社区团体与企业。CGC 渠道的存在，意味着 BigBang 不只是零散批发，也能触及有组织的连锁采购需求。</p>
+  </section>
+  <section>
+    <div class="sec-head"><span class="sec-no">05</span><h2>商业模式与单位经济</h2></div>
+    <p>BigBang 位于价值链的<strong>「制造商 → 中间批发 → 零售」</strong>中游。它的获利来自<strong>批发成数（掛け率）</strong>的价差：以整箱大量向制造商采购压低进价，再以略高价格批发给小型零售商，赚取中间的批发利润。</p>
+    <div class="cards">
+      <div class="card"><h4>低毛利 × 高周转</h4><p>单件利润极薄，靠「量」与「箱单位」发货累积毛利；日本百元零售端平均毛利率约 <strong>31.9%</strong>，中间批发的成数更薄。</p></div>
+      <div class="card"><h4>Margin Mix（毛利混合）</h4><p>低成本品与高成本品搭配销售，用整体组合拉高平均毛利——这是百元生态的核心定价逻辑。</p></div>
+      <div class="card"><h4>零库存风险</h4><p>预付＋整箱发货＋法人配送，现金流为正、呆料风险低，是小资本能长期存活的关键。</p></div>
+    </div>
+    <div class="callout">中间批发的存在价值：对<strong>买不到最低量、无力直接对接工厂</strong>的中小零售店，BigBang 提供「<strong>集货＋拆量＋本地供应</strong>」的桥梁。这也正是它被<strong>线上批发平台</strong>与<strong>大型连锁自建供应链</strong>侵蚀的环节。</div>
+  </section>
+  <section>
+    <div class="sec-head"><span class="sec-no">06</span><h2>市场状况</h2></div>
+    <h3>日本百元店市场（下游终端）</h3>
+    <div class="kpis">
+      <div class="kpi"><div class="k">2025 年度市场规模</div><div class="v"><span class="num">¥1.11</span> <small>万亿日元</small></div></div>
+      <div class="kpi"><div class="k">破万亿年数</div><div class="v"><span class="num">3</span> <small>年连续</small></div></div>
+      <div class="kpi"><div class="k">大创市占</div><div class="v"><span class="num">≈60</span> <small>%</small></div></div>
+      <div class="kpi"><div class="k">平均毛利率</div><div class="v"><span class="num">31.9</span> <small>%</small></div></div>
+    </div>
+    <p>日本百元店市场 2025 年度约 <strong>1.11 万亿日元</strong>，连续三年破万亿。竞争格局为<strong>双寡占</strong>：大创产业（Daiso）约占六成，Seria 第二（约大创的三分之一强），其后为 Can★Do、Watts。市场正加速「<strong>脱 100 日元</strong>」——300 日元、Standard Products、3COINS 等高单价业态兴起，靠品质与设计拓宽客层。</p>
+    <h3>B2B 批发赛道（BigBang 的真正战场）</h3>
+    <div class="twrap"><table>
+      <thead><tr><th>对手</th><th>形态</th><th>相对 BigBang 的威胁</th></tr></thead>
+      <tbody>
+        <tr><td>NETSEA（ネッシー）</td><td>线上 B2B 批发市集，约 5,000 家入驻、1 件起订、可后付</td><td>低门槛、全国触及、比价透明</td></tr>
+        <tr><td>SUPER DELIVERY</td><td>事业者专用批发站，逾 200 万品项、月费 ¥2,200</td><td>选品广、线上下单、事业者信任机制</td></tr>
+        <tr><td>大型百元连锁（Daiso 等）</td><td>约 80% 自有品牌、OEM 委制</td><td>上游直采、绕过中间批发</td></tr>
+      </tbody>
+    </table></div>
+    <p>结论：终端市场仍在成长，但<strong>成长红利被大型连锁与线上平台吸走</strong>。BigBang 面对的是「渠道数字化 + 供应链去中间化」的结构性压力，而非需求萎缩。</p>
+  </section>
+  <section>
+    <div class="sec-head"><span class="sec-no">07</span><h2>SWOT 分析</h2></div>
+    <div class="swot">
+      <div class="q q-s"><h4>优势 Strengths</h4><ul>
+        <li>40 年本地信誉、与制造商及超市的长期关系</li>
+        <li>极低运营成本、正现金流、零库存风险</li>
+        <li>整箱拆量＋本地配送的中小买家便利性</li>
+        <li>已切入 CGC 等有组织连锁采购</li>
+      </ul></div>
+      <div class="q q-w"><h4>劣势 Weaknesses</h4><ul>
+        <li>几乎零数字化：传真下单、无线上支付、无电商</li>
+        <li>规模小（11 人）、成长／营销能量有限</li>
+        <li>个人客不配送，触及面窄</li>
+        <li>对少数供应商与本地客户依赖度高</li>
+      </ul></div>
+      <div class="q q-o"><h4>机会 Opportunities</h4><ul>
+        <li>上架 NETSEA／SUPER DELIVERY，全国化渠道</li>
+        <li>自建线上目录与订单／支付</li>
+        <li>导入「脱 100 日元」高单价品拉高客单</li>
+        <li>跨境电商／入境需求、多语目录</li>
+      </ul></div>
+      <div class="q q-t"><h4>威胁 Threats</h4><ul>
+        <li>线上批发平台的价格透明化与比价</li>
+        <li>大型连锁 OEM 直采、去中间化</li>
+        <li>日元贬值推升进口杂货成本</li>
+        <li>经营者世代交替与后继者问题</li>
+      </ul></div>
+    </div>
+  </section>
+  <section>
+    <div class="sec-head"><span class="sec-no">08</span><h2>预想剧本（未来 3–5 年）</h2></div>
+    <p class="footnote">以下为根据公开信息推导的情境推估，非公司披露，概率为分析判断。</p>
+    <div class="cards">
+      <div class="card"><h4><span class="tag t-base">基准</span> 稳定守成</h4><p><strong>概率最高。</strong>维持本地中小零售与机构的稳定需求，仓库自取＋整箱批发的利基仍在，但被线上批发缓慢侵蚀，营收<strong>持平至微降</strong>。低成本结构让它能长期存活但难成长。</p></div>
+      <div class="card"><h4><span class="tag t-bull">乐观</span> 数字转型放量</h4><p>若上架 B2B 批发平台、建置线上目录与支付、导入高单价品并试水跨境／入境需求，可突破本地天花板，客群全国化，<strong>营收与客单同步成长</strong>。关键在数字化决心与人力补强。</p></div>
+      <div class="card"><h4><span class="tag t-bear">保守</span> 去中间化萎缩</h4><p>若大型连锁持续 OEM 直采、线上平台以价格战压缩批发成数、日元续贬推升进价，加上后继者问题，恐面临<strong>营收下滑与业务收敛／转让</strong>。</p></div>
+    </div>
+  </section>
+  <section>
+    <div class="sec-head"><span class="sec-no">09</span><h2>策略建议</h2></div>
+    <ul class="lst">
+      <li><strong>渠道数字化：</strong>自建线上订购表单＋电子目录＋线上支付，降低传真／汇款摩擦；同步上架 NETSEA／SUPER DELIVERY 取得全国曝光。</li>
+      <li><strong>商品数据库化：</strong>建立可搜索、含入数与图片的商品数据库，是所有数字渠道与跨境的基础。</li>
+      <li><strong>价值上移：</strong>扩大「脱 100 日元」高单价品线，提高客单与毛利，跟上市场趋势。</li>
+      <li><strong>跨境／入境：</strong>多语目录与跨境批发，接触海外采购与访日商家。</li>
+      <li><strong>承继与 DX：</strong>及早规划业务承继与数字化人才，化解世代交替风险。</li>
+    </ul>
+  </section>
+  <section>
+    <div class="sec-head"><span class="sec-no">10</span><h2>资料来源</h2></div>
+    <ol class="src">
+      <li>BigBang 官方网站 100big.net（首页、商品案内 /productinfo/、店铺案内 /shopinfo/、订购方法 /order/）</li>
+      <li>Baseconnect：有限会社ビッグバン 企业概要</li>
+      <li>NAVITIME／Mapion／Ekiten：有限会社ビッグバン 据点信息</li>
+      <li>帝国数据银行（TDB）「100 円ショップ」业界调查（2025 年度见通し）</li>
+      <li>ITmedia／钻石连锁店：100 元店市场规模与市占</li>
+      <li>NETSEA（netsea.jp）、SUPER DELIVERY（superdelivery.com）平台公开信息</li>
+      <li>连锁加盟资讯／Ten-Minutes：百元店毛利与掛け率、Margin Mix 说明</li>
+    </ol>
+  </section>
+</main>
+</div>
+
+<!-- ============================ English ============================ -->
+<div lang-block="en">
+<div class="hero">
+  <div class="eyebrow">Industry Research · Intermediate Wholesaler</div>
+  <h1>Big Bang Co., Ltd. (100big.net)<br>Operations, Status &amp; Market Analysis</h1>
+  <p class="lede">A 1985-founded wholesale distributor of ¥100 uniform-price household goods in Ichinomiya, Aichi, Japan — and how it survives inside a market dominated by the Daiso/Seria duopoly and rising online wholesale platforms. This report dissects its operating model, unit economics, market position, and three forward scenarios.</p>
+  <div class="meta-row">
+    <span><b>Subject</b> 100big.net (alias 11tonya.com)</span>
+    <span><b>Data as of</b> 2026-07</span>
+    <span><b>Languages</b> 繁中 / 简中 / English</span>
+    <span><b>Type</b> Public-information analysis</span>
+  </div>
+  <p class="disclaimer">Disclaimer: Compiled from Big Bang's official website and public third-party sources. Financial ranges, unit economics, and the "scenarios" are analytical estimates inferred from public information — not company disclosures — for research only, and not investment advice.</p>
+</div>
+<main>
+  <section>
+    <div class="sec-head"><span class="sec-no">01</span><h2>Executive Summary</h2></div>
+    <p>Big Bang is a highly specialized, lean <strong>B2B intermediate wholesaler</strong>: it buys ¥100 uniform-price goods from ~13 upstream household-goods manufacturers and resells them by the <strong>case/pack unit</strong> to downstream retailers, supermarkets, care facilities, schools, and businesses. It is <em>not</em> a consumer-facing 100-yen shop — it is the <strong>supply-side midstream link</strong> of the 100-yen retail ecosystem.</p>
+    <p>Its defining trait is a <strong>low-margin, volume-driven, low-cost operation</strong>: 11 employees, a single warehouse, orders by fax/phone/email, prepaid bank transfer, delivery to businesses only, and pickup for individuals. The model serves local small buyers efficiently but is squeezed between <strong>online wholesale platforms (NETSEA, SUPER DELIVERY)</strong> and <strong>large 100-yen chains that build their own OEM supply chains</strong>.</p>
+    <div class="callout">One-line positioning: <strong>Big Bang is a local, relationship-driven, low-digitization traditional wholesaler.</strong> Its moat is local trust and case-break convenience; its biggest risk is channel digitization and upstream direct-supply routing around the middleman.</div>
+  </section>
+  <section>
+    <div class="sec-head"><span class="sec-no">02</span><h2>Company Profile</h2></div>
+    <div class="kpis">
+      <div class="kpi"><div class="k">Founded</div><div class="v"><span class="num">1985</span></div></div>
+      <div class="kpi"><div class="k">Capital</div><div class="v"><span class="num">¥5</span> <small>million</small></div></div>
+      <div class="kpi"><div class="k">Employees</div><div class="v"><span class="num">11</span></div></div>
+      <div class="kpi"><div class="k">Core price</div><div class="v"><span class="num">¥100</span> <small>uniform</small></div></div>
+      <div class="kpi"><div class="k">Suppliers</div><div class="v"><span class="num">13+</span> <small>makers</small></div></div>
+      <div class="kpi"><div class="k">Categories</div><div class="v"><span class="num">12</span></div></div>
+    </div>
+    <div class="twrap"><table><tbody>
+      <tr><th>Company</th><td>Big Bang Co., Ltd. (有限会社ビッグバン)</td></tr>
+      <tr><th>Website</th><td>100big.net (alias domain 11tonya.com — "11 wholesaler")</td></tr>
+      <tr><th>Address</th><td>3-1 Kuhon-cho, Ichinomiya, Aichi 491-0079, Japan</td></tr>
+      <tr><th>Tel / Fax</th><td class="n">+81-586-72-1600 / Fax 0586-72-2368</td></tr>
+      <tr><th>Email</th><td>info@11tonya.com</td></tr>
+      <tr><th>Hours</th><td>10:00–17:00; closed Sat, Sun &amp; national holidays</td></tr>
+      <tr><th>Representative</th><td>Hitomi Nagase</td></tr>
+      <tr><th>Bank</th><td>Ichinomiya Shinkin (credit union)</td></tr>
+      <tr><th>Key clients</th><td>Aoki Super, Yamabiko, Matsuoka, CGC Tokai, etc.</td></tr>
+    </tbody></table></div>
+    <p class="footnote">Ichinomiya sits on the west side of the Nagoya metro area — a traditional textile and logistics hub near the Tokaido/Meishin corridor, giving it regional distribution advantages.</p>
+  </section>
+  <section>
+    <div class="sec-head"><span class="sec-no">03</span><h2>How It Operates</h2></div>
+    <h3>Order-to-ship flow</h3>
+    <div class="flow">
+      <div class="step"><div class="sn">STEP 1</div><p>Submit item names &amp; quantities by fax / phone / email</p></div>
+      <div class="step"><div class="sn">STEP 2</div><p>Big Bang returns a <strong>quotation</strong></p></div>
+      <div class="step"><div class="sn">STEP 3</div><p>On approval, an <strong>invoice</strong> is issued</p></div>
+      <div class="step"><div class="sn">STEP 4</div><p><strong>Prepay</strong> by bank transfer (buyer pays the fee)</p></div>
+      <div class="step"><div class="sn">STEP 5</div><p>Ships <strong>within one week</strong> of payment confirmation</p></div>
+    </div>
+    <h3>Key trading rules</h3>
+    <ul class="lst">
+      <li><strong>Minimum order:</strong> by the product's <em>case/pack unit</em> (irisuu), not single-piece retail.</li>
+      <li><strong>Payment:</strong> bank transfer only, <strong>prepaid before shipment</strong>; buyer bears the transfer fee.</li>
+      <li><strong>Delivery vs. pickup:</strong> shipping is <strong>for businesses only</strong>; individuals cannot get delivery and must <strong>pick up in cash</strong> at the Ichinomiya warehouse.</li>
+      <li><strong>Lead time:</strong> ships within one week of payment (excl. holidays); special orders confirmed separately.</li>
+      <li><strong>Terms:</strong> color/spec/price may change without notice; damage claims within one week of arrival.</li>
+    </ul>
+    <div class="callout">Operating philosophy: <strong>drive cost to the bone.</strong> No field sales, no online payments, no inventory risk (prepay + case-unit shipping) — the leanest possible headcount and process defends a thin margin. The trade-off: <strong>almost no investment in customer digital experience or reach.</strong></div>
+  </section>
+  <section>
+    <div class="sec-head"><span class="sec-no">04</span><h2>Products &amp; Supply Chain</h2></div>
+    <p>The catalog spans the whole home-life scene across <strong>12 categories</strong>: kitchen/tableware, storage/plastics, containers/outdoor, stationery/crafts/toys, bath/laundry/cleaning, mobile &amp; PC accessories, health &amp; beauty, tools/DIY/garden, seasonal, interior/pet, <strong>premium (above-¥100) goods</strong>, and misc. The core is still ¥100 uniform, but it has extended into a higher-price line.</p>
+    <h3>Upstream suppliers (partial)</h3>
+    <div class="twrap"><table>
+      <thead><tr><th>Manufacturer</th><th>Typical goods</th></tr></thead>
+      <tbody>
+        <tr><td>Lec</td><td>Cleaning / bath daily goods</td></tr>
+        <tr><td>Inomata Chemical</td><td>Plastic storage, kitchenware</td></tr>
+        <tr><td>Yamada Chemical</td><td>Plastic sundries</td></tr>
+        <tr><td>Echo Metal</td><td>Metal kitchenware</td></tr>
+        <tr><td>Sanada Seiko / Fudo Chemical</td><td>Plastic / precision sundries</td></tr>
+        <tr><td>Okubo Kogyo / Maruwa / Nakaya Chemical</td><td>Molded plastic daily goods</td></tr>
+        <tr><td>Pocket / Maruki / Lemon / Hayashi (Imanity)</td><td>Sundries, home décor, crafts</td></tr>
+      </tbody>
+    </table></div>
+    <h3>Downstream client mix</h3>
+    <p>Clients include a <strong>regional supermarket chain (Aoki Super)</strong>, <strong>CGC Tokai (one of Japan's largest voluntary buying groups for small/mid supermarkets)</strong>, plus retailers, care facilities, schools, community groups, and companies. The CGC link means Big Bang reaches not only fragmented wholesale but also organized chain procurement.</p>
+  </section>
+  <section>
+    <div class="sec-head"><span class="sec-no">05</span><h2>Business Model &amp; Unit Economics</h2></div>
+    <p>Big Bang sits midstream in the <strong>Manufacturer → Wholesaler → Retailer</strong> chain. It earns on the <strong>markup spread (kakeritsu)</strong>: buying by the case at low cost from makers, then reselling slightly higher to small retailers who cannot meet factory minimums.</p>
+    <div class="cards">
+      <div class="card"><h4>Low margin × high turnover</h4><p>Per-item profit is razor-thin; margin accrues through volume and case-unit shipping. Japan's 100-yen retail gross margin averages ~<strong>31.9%</strong>; the wholesaler's cut is thinner still.</p></div>
+      <div class="card"><h4>Margin mix</h4><p>Pairing low-cost and higher-cost items lifts the blended margin — the core pricing logic of the 100-yen ecosystem.</p></div>
+      <div class="card"><h4>Zero inventory risk</h4><p>Prepay + case-unit shipping + business-only delivery yield positive cash flow and low dead-stock risk — the key to long-run survival on small capital.</p></div>
+    </div>
+    <div class="callout">Why the middleman exists: for small retailers who <strong>can't meet minimums or deal with factories directly</strong>, Big Bang provides <strong>consolidation + case-breaking + local supply</strong>. That is exactly the link now eroded by <strong>online wholesale platforms</strong> and <strong>chains' in-house supply chains</strong>.</div>
+  </section>
+  <section>
+    <div class="sec-head"><span class="sec-no">06</span><h2>Market Situation</h2></div>
+    <h3>Japan's 100-yen retail market (downstream end)</h3>
+    <div class="kpis">
+      <div class="kpi"><div class="k">FY2025 market size</div><div class="v"><span class="num">¥1.11</span> <small>trillion</small></div></div>
+      <div class="kpi"><div class="k">Years above ¥1T</div><div class="v"><span class="num">3</span> <small>in a row</small></div></div>
+      <div class="kpi"><div class="k">Daiso share</div><div class="v"><span class="num">≈60</span> <small>%</small></div></div>
+      <div class="kpi"><div class="k">Avg. gross margin</div><div class="v"><span class="num">31.9</span> <small>%</small></div></div>
+    </div>
+    <p>Japan's 100-yen market reached ~<strong>¥1.11 trillion</strong> in FY2025, above ¥1T for a third straight year. It is a <strong>duopoly</strong>: Daiso ~60%, Seria second (~a third of Daiso), then Can★Do and Watts. The market is rapidly "<strong>escaping ¥100</strong>" — ¥300 lines, Standard Products, and 3COINS-style formats broaden the customer base through quality and design.</p>
+    <h3>The B2B wholesale arena (Big Bang's real battlefield)</h3>
+    <div class="twrap"><table>
+      <thead><tr><th>Competitor</th><th>Type</th><th>Threat to Big Bang</th></tr></thead>
+      <tbody>
+        <tr><td>NETSEA</td><td>Online B2B marketplace, ~5,000 sellers, single-unit MOQ, deferred payment</td><td>Low barrier, nationwide reach, price transparency</td></tr>
+        <tr><td>SUPER DELIVERY</td><td>Business-only wholesale site, 2M+ SKUs, ¥2,200/mo</td><td>Broad range, online ordering, vetted-buyer trust</td></tr>
+        <tr><td>Large 100-yen chains (Daiso etc.)</td><td>~80% private-label, OEM-made</td><td>Direct sourcing, bypassing wholesalers</td></tr>
+      </tbody>
+    </table></div>
+    <p>Bottom line: the end market is still growing, but <strong>the growth is captured by large chains and online platforms.</strong> Big Bang faces structural pressure from "channel digitization + supply-chain disintermediation," not shrinking demand.</p>
+  </section>
+  <section>
+    <div class="sec-head"><span class="sec-no">07</span><h2>SWOT</h2></div>
+    <div class="swot">
+      <div class="q q-s"><h4>Strengths</h4><ul>
+        <li>40 years of local trust; long ties with makers and supermarkets</li>
+        <li>Very low cost, positive cash flow, zero inventory risk</li>
+        <li>Case-breaking + local delivery convenience for small buyers</li>
+        <li>Already inside organized buying groups (CGC)</li>
+      </ul></div>
+      <div class="q q-w"><h4>Weaknesses</h4><ul>
+        <li>Near-zero digitization: fax orders, no online payment, no e-commerce</li>
+        <li>Small scale (11 staff); limited growth/marketing capacity</li>
+        <li>No delivery for individuals; narrow reach</li>
+        <li>Concentration on a few suppliers and local clients</li>
+      </ul></div>
+      <div class="q q-o"><h4>Opportunities</h4><ul>
+        <li>List on NETSEA / SUPER DELIVERY for national reach</li>
+        <li>Build an online catalog with ordering/payment</li>
+        <li>Adopt "beyond-¥100" premium lines to lift ticket size</li>
+        <li>Cross-border e-commerce / inbound demand, multilingual catalog</li>
+      </ul></div>
+      <div class="q q-t"><h4>Threats</h4><ul>
+        <li>Price transparency from online wholesale platforms</li>
+        <li>Chains' OEM direct sourcing / disintermediation</li>
+        <li>Weak yen raising imported-goods costs</li>
+        <li>Ownership succession / successor gap</li>
+      </ul></div>
+    </div>
+  </section>
+  <section>
+    <div class="sec-head"><span class="sec-no">08</span><h2>Scenarios (next 3–5 years)</h2></div>
+    <p class="footnote">Situational estimates inferred from public information — not company disclosures; probabilities are analytical judgments.</p>
+    <div class="cards">
+      <div class="card"><h4><span class="tag t-base">Base</span> Steady hold</h4><p><strong>Most likely.</strong> Stable demand from local small retailers and institutions; the pickup + case-wholesale niche persists but is slowly eroded by online wholesale. Revenue <strong>flat to slightly down.</strong> The low-cost base ensures survival but little growth.</p></div>
+      <div class="card"><h4><span class="tag t-bull">Bull</span> Digital breakout</h4><p>Listing on B2B platforms, adding an online catalog + payments, introducing premium lines, and testing cross-border/inbound demand could break the local ceiling and nationalize the client base — <strong>revenue and ticket size grow together.</strong> Hinges on digital resolve and added talent.</p></div>
+      <div class="card"><h4><span class="tag t-bear">Bear</span> Disintermediation squeeze</h4><p>If chains keep sourcing OEM directly, platforms compress the wholesale spread via price wars, and a weak yen lifts costs — plus a successor gap — the business risks <strong>declining revenue and wind-down/transfer.</strong></p></div>
+    </div>
+  </section>
+  <section>
+    <div class="sec-head"><span class="sec-no">09</span><h2>Strategic Recommendations</h2></div>
+    <ul class="lst">
+      <li><strong>Digitize the channel:</strong> build an online order form + e-catalog + online payment to cut fax/transfer friction; list on NETSEA / SUPER DELIVERY for national exposure.</li>
+      <li><strong>Productize the catalog data:</strong> a searchable product DB with pack sizes and images is the foundation for every digital channel and for cross-border.</li>
+      <li><strong>Move up in value:</strong> expand "beyond-¥100" premium lines to lift ticket and margin in line with the market.</li>
+      <li><strong>Cross-border / inbound:</strong> multilingual catalog and cross-border wholesale to reach overseas buyers and inbound merchants.</li>
+      <li><strong>Succession &amp; DX:</strong> plan business succession and digital talent early to defuse the generational-transition risk.</li>
+    </ul>
+  </section>
+  <section>
+    <div class="sec-head"><span class="sec-no">10</span><h2>Sources</h2></div>
+    <ol class="src">
+      <li>Big Bang official site 100big.net (home, /productinfo/, /shopinfo/, /order/)</li>
+      <li>Baseconnect: company profile of 有限会社ビッグバン</li>
+      <li>NAVITIME / Mapion / Ekiten: location listings for Big Bang</li>
+      <li>Teikoku Databank (TDB): 100-yen shop industry survey (FY2025 outlook)</li>
+      <li>ITmedia / Diamond Chain Store: 100-yen market size and share</li>
+      <li>NETSEA (netsea.jp), SUPER DELIVERY (superdelivery.com) public info</li>
+      <li>Franchise-mado / Ten-Minutes: 100-yen margins, kakeritsu, margin-mix explainers</li>
+    </ol>
+  </section>
+</main>
+</div>
+
+<footer>
+  <span data-t="foot">BigBang（100big.net）營運與市場分析研究報告 · 依公開資訊整理 · 資料截止 2026-07 · 本報告不構成投資建議。</span>
+</footer>
+
+<script>
+(function(){
+  var blocks={hant:document.querySelector('[lang-block="hant"]'),
+              hans:document.querySelector('[lang-block="hans"]'),
+              en:document.querySelector('[lang-block="en"]')};
+  var brand={hant:'BigBang · 100big.net',hans:'BigBang · 100big.net',en:'Big Bang · 100big.net'};
+  var sub={hant:'營運與市場分析研究報告',hans:'运营与市场分析研究报告',en:'Operations & Market Analysis'};
+  var foot={hant:'BigBang（100big.net）營運與市場分析研究報告 · 依公開資訊整理 · 資料截止 2026-07 · 本報告不構成投資建議。',
+            hans:'BigBang（100big.net）运营与市场分析研究报告 · 依公开信息整理 · 数据截止 2026-07 · 本报告不构成投资建议。',
+            en:'Big Bang (100big.net) Operations & Market Analysis · Compiled from public sources · Data as of 2026-07 · Not investment advice.'};
+  var lang={hant:'zh-Hant',hans:'zh-Hans',en:'en'};
+  var btns=document.querySelectorAll('.langs button');
+  function set(l){
+    for(var k in blocks){blocks[k].classList.toggle('on',k===l);}
+    btns.forEach(function(b){b.setAttribute('aria-pressed', b.dataset.lang===l);});
+    var bt=document.querySelector('[data-t="brand"]');
+    bt.childNodes[0].nodeValue=brand[l];
+    bt.querySelector('small').textContent=sub[l];
+    document.querySelector('[data-t="foot"]').textContent=foot[l];
+    document.documentElement.lang=lang[l];
+    window.scrollTo({top:0});
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){set(b.dataset.lang);});});
+})();
+</script>
